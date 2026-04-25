@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: cad_screening
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  python-algo:
+    build: ./cad-screening-algo
+    ports:
+      - "5000:5000"
+
+  go-server:
+    build: ./cad-screening-server
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+      - python-algo
+    environment:
+      CAD_DATABASE_HOST: mysql
+      CAD_DATABASE_PORT: 3306
+      CAD_DATABASE_USER: root
+      CAD_DATABASE_PASSWORD: root123
+      CAD_DATABASE_NAME: cad_screening
+      CAD_ALGORITHM_BASE_URL: http://python-algo:5000
+      CAD_UPLOAD_DIR: /app/uploads
+      CAD_UPLOAD_PUBLIC_BASE: http://go-server:8080
+      CAD_JWT_SECRET: docker-compose-secret
+    volumes:
+      - go_uploads:/app/uploads
+
+  vue-web:
+    build: ./cad-screening-web
+    ports:
+      - "80:80"
+    depends_on:
+      - go-server
+
+volumes:
+  mysql_data:
+  go_uploads:

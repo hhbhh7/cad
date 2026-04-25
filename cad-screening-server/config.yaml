@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  mode: debug  # debug | release
+
+database:
+  host: 127.0.0.1
+  port: 3306
+  user: root
+  password: "123456"
+  name: cad_screening
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 1h
+
+jwt:
+  secret: "cad-screening-dev-secret"
+  expire_hour: 72
+
+upload:
+  dir: "./uploads"
+  public_base: "http://127.0.0.1:8080"
+
+algorithm:
+  base_url: "http://127.0.0.1:5000"

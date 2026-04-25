@@ -1,0 +1,48 @@
+# CHD data
+CHD数据模型/
+
+# Claude config
+.claude/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+target/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Virtual env
+venv/
+.venv/
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# ML models
+models/
+*.pth
+*.pt
+premodels/
+
+# Server
+bin/
+uploads/
+
+# Web
+node_modules/
+dist/
